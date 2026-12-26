@@ -1,5 +1,16 @@
 # Lattice
 
+**The fewest test cases that cover every pair of your choices.** Free, deterministic, built for you and your coding agent.
+
+Try it now, no sign-in:
+
+- **Claude Code:** `claude mcp add --transport http lattice https://lattice.nolook.ai/mcp`
+- **claude.ai, Claude Desktop or any MCP client:** add `https://lattice.nolook.ai/mcp` as a remote MCP server
+- **Browser:** [lattice.nolook.ai](https://lattice.nolook.ai)
+- **Locally:** `pipx install lattice-cli` (or `gem install latticerb`), then `lattice generate schema.yaml`
+
+Then ask your agent something like *"Use Lattice to plan tests for checkout: signed in or guest, coupon or not, cart empty, one item or many…"*. A real example of what it found is in [docs/case-studies.md](docs/case-studies.md#a-conduit-bending-calculator).
+
 Say you're testing a checkout flow. Users are signed in or guest. They have a coupon or not. The cart is empty, single-item, or multi-item. Shipping is standard, express, or pickup. Payment is card, Apple Pay, or PayPal. The site renders in light or dark mode.
 
 Six knobs, a few settings each — 216 combinations. Real product surfaces have dozens of knobs and hundreds of thousands of combinations. And most production bugs are *interaction* bugs: the one where dark mode plus Apple Pay plus the new coupon breaks the order page, even though each piece works fine alone.
