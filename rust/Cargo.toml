@@ -9,7 +9,8 @@ name = "_engine"
 crate-type = ["cdylib"]
 
 [dependencies]
-lattice-engine = { version = "0.1.0", default-features = false }
+# Unreleased engine 0.2.0 (count_valid_rows): switch back to `version = "0.2.0"` once it is on crates.io.
+lattice-engine = { git = "https://github.com/tylerklose/lattice-engine", branch = "valid-row-count", default-features = false }
 pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
 
 [profile.release]

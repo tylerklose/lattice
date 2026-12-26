@@ -71,6 +71,11 @@ impl Model {
         self.engine.can_complete(&assignments).map_err(to_py)
     }
 
+    /// Rows valid under the constraints, or None past `budget` search steps.
+    fn count_valid_rows(&self, budget: u64) -> Option<u64> {
+        self.engine.count_valid_rows(budget)
+    }
+
     /// Returns (rows ordered by coverage, new tuples per row, valid tuples).
     #[pyo3(signature = (*, seed, candidates, shrink_steps, patience))]
     fn generate(

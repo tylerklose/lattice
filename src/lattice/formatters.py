@@ -66,7 +66,9 @@ def format_json(model: Model, result: GenerationResult, *, seed: int) -> str:
             "strength": model.strength,
             "test_count": len(result.rows),
             "exhaustive_count": model.exhaustive_count,
-            "reduction": _reduction_label(model.exhaustive_count, len(result.rows)),
+            "valid_count": result.valid_count,
+            "reduction": _reduction_label(_baseline(model, result), len(result.rows)),
+            "exhaustive": _exhaustive(result),
             "coverage": f"{result.coverage_curve[-1].cumulative_pct:.1f}%" if result.coverage_curve else "0.0%",
             "seed": seed,
         },
@@ -103,7 +105,9 @@ def format_yaml(model: Model, result: GenerationResult, *, seed: int | None) -> 
         f"  strength: {model.strength}",
         f"  test_count: {len(result.rows)}",
         f"  exhaustive_count: {model.exhaustive_count}",
-        f"  reduction: {_yaml_string(_reduction_label(model.exhaustive_count, len(result.rows)))}",
+        f"  valid_count: {_yaml_scalar(result.valid_count)}",
+        f"  reduction: {_yaml_string(_reduction_label(_baseline(model, result), len(result.rows)))}",
+        f"  exhaustive: {_yaml_scalar(_exhaustive(result))}",
         f"  coverage: {_yaml_string(coverage)}",
         f"  seed: {'null' if seed is None else seed}",
     ]
@@ -165,7 +169,30 @@ def format_csv(model: Model, result: GenerationResult) -> str:
 
 
 def _headline(model: Model, result: GenerationResult) -> str:
-    return f"Lattice — {len(result.rows)} scenarios (from {model.exhaustive_count:,} possible)"
+    rows = len(result.rows)
+    if _exhaustive(result):
+        return f"Lattice — {rows} scenarios (every valid combination: exhaustive)"
+    if result.valid_count is not None and result.valid_count != model.exhaustive_count:
+        return f"Lattice — {rows} scenarios (from {result.valid_count:,} valid of {model.exhaustive_count:,} possible)"
+    return f"Lattice — {rows} scenarios (from {model.exhaustive_count:,} possible)"
+
+
+def _baseline(model: Model, result: GenerationResult) -> int:
+    """What the rows are a reduction of: the valid rows when they could be counted."""
+    return model.exhaustive_count if result.valid_count is None else result.valid_count
+
+
+def _exhaustive(result: GenerationResult) -> bool | None:
+    """Whether the rows are every valid combination (None: too many to count)."""
+    return None if result.valid_count is None else len(result.rows) == result.valid_count
+
+
+def _yaml_scalar(value: int | bool | None) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
 
 
 def _milestone_lines(result: GenerationResult) -> list[str]:

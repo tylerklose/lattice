@@ -19,6 +19,9 @@ from lattice.model import Model
 DEFAULT_CANDIDATES = 16
 SHRINK_STEPS = 1_000_000
 PATIENCE = 10_000
+# Search steps spent counting the rows valid under the constraints; past it the
+# count is reported as unknown. Steps, not time, so every machine agrees.
+VALID_COUNT_BUDGET = 1_000_000
 
 
 @dataclass(frozen=True)
@@ -32,6 +35,8 @@ class GenerationResult:
     rows: tuple[tuple[int, ...], ...]
     coverage_curve: tuple[CoveragePoint, ...]
     total_valid_tuples: int
+    # Rows valid under the constraints (None: too many to count).
+    valid_count: int | None = None
 
 
 @dataclass(frozen=True)
@@ -92,7 +97,12 @@ def generate_covering_array(
                 _report(progress, "stopped", len(kept), covered, total)
             break
 
-    return GenerationResult(rows=tuple(kept), coverage_curve=tuple(curve), total_valid_tuples=total)
+    return GenerationResult(
+        rows=tuple(kept),
+        coverage_curve=tuple(curve),
+        total_valid_tuples=total,
+        valid_count=native.count_valid_rows(VALID_COUNT_BUDGET),
+    )
 
 
 def _report(progress: ProgressCallback | None, event: str, scenario: int, covered: int, total: int) -> None:
