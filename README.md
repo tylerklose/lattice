@@ -17,9 +17,9 @@ Six knobs, a few settings each — 216 combinations. Real product surfaces have 
 
 Nobody writes tests for 216 combinations. Nobody can write tests for 200,000. So humans and coding agents alike pick a handful of cases by gut feel, and the interaction bug ships.
 
-Lattice is the way out. You list the knobs, the settings, and any rules ("Apple Pay isn't allowed for pickup orders"). Lattice gives back a short, deterministic list of scenarios that hits every *pair* of settings at least once. The six-knob example above collapses from 216 cases to about a dozen — enough to catch the overwhelming majority of interaction bugs without writing the universe.
+Lattice is the way out. You list the knobs, the settings, and any rules ("Apple Pay isn't allowed for pickup orders"). Lattice gives back a short, deterministic list of scenarios that hits every *pair* of settings at least once. With that one rule the six-knob example has 192 valid combinations, and Lattice covers every pair in 10 — enough to catch the overwhelming majority of interaction bugs without writing the universe.
 
-The math behind this is old. It's what Hexawise and similar tools have been selling for years. What's new here is the packaging: schema in on stdin, rows out on stdout, deterministic, built for a coding agent to call while planning a feature or writing tests. The agent describes the surface, Lattice does the combinatorics, the agent turns each row into a test, a rendered screenshot, a fixture, or a step of plan review.
+The math behind this is old. Commercial test-design tools have sold it for years, and free tools like Microsoft's PICT have done it on the command line. What's new here is the packaging: schema in on stdin, rows out on stdout, deterministic, built for a coding agent to call while planning a feature or writing tests. The agent describes the surface, Lattice does the combinatorics, the agent turns each row into a test, a rendered screenshot, a fixture, or a step of plan review.
 
 **Try it without installing:** [lattice.nolook.ai](https://lattice.nolook.ai) has a playground in the browser, and a hosted MCP server at `https://lattice.nolook.ai/mcp` for Claude and other agents.
 
