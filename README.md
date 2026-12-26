@@ -1,6 +1,6 @@
 # Lattice
 
-**The fewest test cases that cover every pair of your choices.** Free, deterministic, built for you and your coding agent.
+**A short set of test cases that covers every pair of your choices.** Free, deterministic, built for you and your coding agent.
 
 Try it now, no sign-in:
 
