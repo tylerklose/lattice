@@ -40,6 +40,8 @@ Same loop in both places: the agent describes the surface, Lattice does the comb
 3. Lattice returns the covering rows. Same schema and seed always produce the same rows.
 4. The agent maps each row to whatever it's evaluating — a test, a render, a fixture, a sandbox call.
 
+The `meta` block says how much the rows save. `exhaustive_count` is every combination of values, with a conditional parameter's `n/a` counted as one more value. `valid_count` is how many of those combinations the constraints allow: the real input space. `reduction` compares the rows against `valid_count`, and `exhaustive: true` means the rows are every valid combination. Both are `null` when a model has too many combinations to count, and `reduction` then uses `exhaustive_count`.
+
 The schema is the contract between agent and engine. The rows are the product. Lattice does not care whether the surface is a backend feature, an API, a state machine, a Rails partial, a design-system component, an email template, a config matrix, or a data-model slice — if it has dimensions, values, rules, and an evaluator, Lattice can cover it.
 
 Project status: experimental `0.1`. The CLI and agent skill bootstrap path work; the schema contract may still evolve as the project finds its first users.

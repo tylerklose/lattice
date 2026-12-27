@@ -3,7 +3,9 @@ meta:
   strength: 1
   test_count: 26
   exhaustive_count: 936
+  valid_count: 936
   reduction: "36x"
+  exhaustive: false
   coverage: "100.0%"
   seed: 42
 coverage_curve:
