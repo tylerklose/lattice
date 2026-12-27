@@ -11,11 +11,12 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "lattice-engine"
 version = "0.2.0"
-source = "git+https://github.com/tylerklose/lattice-engine?branch=valid-row-count#251ebe7bdbb561efc74c690c33b1c017c64d303f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "685433fcc6d9a8eac4ba5f814af078840ecb9137fa2e8ef42c170a30acdf6759"
 
 [[package]]
 name = "lattice-py"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "lattice-engine",
  "pyo3",
