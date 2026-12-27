@@ -10,9 +10,9 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "lattice-engine"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "685433fcc6d9a8eac4ba5f814af078840ecb9137fa2e8ef42c170a30acdf6759"
+checksum = "ba10fbdec10d97627675442a20ac091e43afaa4d38694422eba6f5eccad8bab1"
 
 [[package]]
 name = "lattice-py"
