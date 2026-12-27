@@ -8,6 +8,35 @@ The framing matters:
 - Lattice does not turn a compatibility baseline into a formal standard.
 - Lattice supplies a compact, deterministic way to exercise valid feature interactions that are easy to miss by hand.
 
+## A conduit bending calculator
+
+An electrician's calculator takes a bend type, an angle and the obstacle's height (plus a distance and a width for some bends) and says where to mark the conduit. A coding agent had just built one and tested it with Lattice through the hosted MCP server, before anyone used it on a job.
+
+**The model:** five parameters, with three rules.
+
+```yaml
+parameters:
+  bend: [offset, saddle3, saddle4, kick]
+  angle: [10, 22.5, 30, 45, 60]
+  height: [small_0.5, typical_6, large_30, fractional_3_7_16, zero, negative_2]
+constraints:
+  # A 3-point saddle isn't bent at shallow angles.
+  - { type: invalid_pair, if: { parameter: bend, value: saddle3 }, then_not: { parameter: angle, value: 10 } }
+  - { type: invalid_pair, if: { parameter: bend, value: saddle3 }, then_not: { parameter: angle, value: 22.5 } }
+  - { type: invalid_pair, if: { parameter: bend, value: saddle3 }, then_not: { parameter: angle, value: 30 } }
+  # Distance only matters for offsets and saddles; width only for 4-point saddles.
+  - { type: conditional, parameter: distance, values: [blank, typical_48, short_3, long_240], parent: bend, applies_when: [offset, saddle3, saddle4] }
+  - { type: conditional, parameter: width, values: [narrow_4, wide_12, zero], parent: bend, applies_when: [saddle4] }
+```
+
+That is 558 valid combinations. Lattice returned **37 scenarios** covering every pair. The agent checked each one against an independent reference (the bending table typed in again by hand, the field rule for 3-point saddles, plain trigonometry for kicks) and for two kinds of bad output: a mark that lands before the end of the conduit, and a displayed value more than 1/32" off.
+
+**What it found:** 34 passed first time. The 3 failures were one flaw. When the bend and its distance didn't fit on the conduit, the calculator quietly showed a negative mark (for example "mark 2 at −24 3/8"") instead of warning. Each piece worked alone; it took a large offset with a typical distance, or a steep saddle with a short one, to expose it. The fix adds a warning, and all 37 pass.
+
+**Then deeper:** strength 3 gave 180 scenarios, and an independent check confirmed all 774 valid triples were covered with no invalid rows. Strength 4 gave 558 scenarios, exactly every valid combination once, so at that point the "covering array" is simply the full space.
+
+**What it changed in Lattice:** the run's feedback is shaping the next releases: accept the schema as an object over MCP, report how many combinations are actually valid (558, not the raw 2,400) and say when a run is exhaustive, carry numbers with labelled values, and test should-be-refused values once instead of pairing them with everything.
+
 ## HTTPX Query Parameter Merge
 
 Reference example:
