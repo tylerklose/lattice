@@ -1,4 +1,4 @@
-# Skillit's conduit bend calculator (hub document:18584): 2,400 raw
+# A conduit bending calculator: 2,400 raw
 # combinations, but only 558 rows are valid once n/a is counted only where a
 # parameter doesn't apply and saddle3 is kept off the shallow angles.
 model_name: bend_calculator
