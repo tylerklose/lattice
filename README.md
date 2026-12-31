@@ -7,6 +7,7 @@ Try it now, no sign-in:
 - **Claude Code:** `claude mcp add --transport http lattice https://lattice.nolook.ai/mcp`
 - **claude.ai, Claude Desktop or any MCP client:** add `https://lattice.nolook.ai/mcp` as a remote MCP server
 - **Browser:** [lattice.nolook.ai](https://lattice.nolook.ai)
+- **A skill, so your agent reaches for it on its own:** see [Lattice skill](#lattice-skill)
 - **Locally:** `pipx install lattice-cli` (or `gem install latticerb`), then `lattice generate schema.yaml`
 
 Then ask your agent something like *"Use Lattice to plan tests for checkout: signed in or guest, coupon or not, cart empty, one item or many…"*. A real example of what it found is in [docs/case-studies.md](docs/case-studies.md#a-conduit-bending-calculator).
@@ -241,6 +242,33 @@ See [docs/workflows.md](docs/workflows.md) for concrete agent usage patterns.
 See [docs/case-studies.md](docs/case-studies.md) for public audit examples and the standard for how to write them up.
 See [docs/using-in-other-projects.md](docs/using-in-other-projects.md) for portable installation and adoption.
 See [docs/lattice-on-lattice.md](docs/lattice-on-lattice.md) for a worked example of Lattice testing its own agent bootstrap surface.
+
+## Lattice skill
+
+[`skills/lattice/SKILL.md`](skills/lattice/SKILL.md) is a small skill in the open Agent Skills format. Its one-line description, which the agent always sees, says when Lattice helps: building, designing, planning or testing something where several things vary, from a goal with no design yet through tests. It also says when it doesn't help. When the agent loads the skill, it calls the hosted Lattice server, or helps by hand if Lattice isn't connected and says so.
+
+It matters most when an app keeps tools hidden until the agent searches for them. In a simulation of 48 requests, with ten ordinary skills beside it, the skill raised how often Claude reached for Lattice from 3 to about 15 of the 24 requests where it fitted. It did not add any wrong uses. These are simulation numbers, not measurements in the real apps.
+
+Install it alongside the connector. As of 2026-12-31 these steps follow each vendor's current help pages; **nobody has run them end to end yet**.
+
+**Claude app (claude.ai or Claude Desktop)**: on the web or desktop app. Both then work in chat on the phone; nothing can be uploaded from the phone.
+1. Connector: open the connectors settings, choose **Add custom connector**, paste `https://lattice.nolook.ai/mcp`, choose **No sign-in**, then **Add**. Free plans allow one custom connector.
+2. Skill: download [`skills/lattice.zip`](skills/lattice.zip), then in the sidebar open **Plugins** (older layouts: **Customize > Skills**), choose **Add > Upload**, and pick the zip. Code execution must be on.
+
+**Claude Code**
+```bash
+claude mcp add --transport http lattice https://lattice.nolook.ai/mcp
+mkdir -p ~/.claude/skills/lattice && curl -fsSL -o ~/.claude/skills/lattice/SKILL.md https://raw.githubusercontent.com/tylerklose/lattice/main/skills/lattice/SKILL.md
+```
+
+**Codex**
+```bash
+codex mcp add lattice --url https://lattice.nolook.ai/mcp
+mkdir -p ~/.agents/skills/lattice && curl -fsSL -o ~/.agents/skills/lattice/SKILL.md https://raw.githubusercontent.com/tylerklose/lattice/main/skills/lattice/SKILL.md
+```
+The Codex docs show `codex mcp add --url` only alongside sign-in options, so the form above, with no sign-in, is untested. Codex also reads skills from a project's `.agents/skills/` folder.
+
+To remove it, delete the skill (the `lattice` folder, or the uploaded skill in the app) and remove the connector.
 
 ## Skill
 
