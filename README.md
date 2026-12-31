@@ -251,7 +251,7 @@ It matters most when an app keeps tools hidden until the agent searches for them
 
 Install it alongside the connector. As of 2026-12-31 these steps follow each vendor's current help pages; **nobody has run them end to end yet**.
 
-**Claude app (claude.ai or Claude Desktop)**: on the web or desktop app. Both then work in chat on the phone; nothing can be uploaded from the phone.
+**Claude app (claude.ai or Claude Desktop)**: add both on the web or desktop app. The connector then syncs to the phone apps. Whether the skill also works on the phone is untested.
 1. Connector: open the connectors settings, choose **Add custom connector**, paste `https://lattice.nolook.ai/mcp`, choose **No sign-in**, then **Add**. Free plans allow one custom connector.
 2. Skill: download [`skills/lattice.zip`](skills/lattice.zip), then in the sidebar open **Plugins** (older layouts: **Customize > Skills**), choose **Add > Upload**, and pick the zip. Code execution must be on.
 
